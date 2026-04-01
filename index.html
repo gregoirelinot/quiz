@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quel est ton week-end idéal ? ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf8f3;
+  --fg: #1a1a1a;
+  --soft: #f5ede4;
+  --pink: #f2a7b0;
+  --pink2: #e8849a;
+  --sage: #a8c5b5;
+  --cream: #f9f2e8;
+  --muted: #9a8f88;
+  --border: #e8ddd5;
+  --card: #ffffff;
+  --accent: #d4845a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+}
+.blob-1 { width: 300px; height: 300px; background: var(--pink); top: -100px; right: -80px; }
+.blob-2 { width: 250px; height: 250px; background: var(--sage); bottom: 100px; left: -80px; }
+
+#hero { padding: 48px 0 40px; text-align: center; }
+
+.hero-badge {
+  display: inline-block;
+  background: var(--pink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fg);
+  margin-bottom: 14px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--pink2);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto 30px;
+  font-weight: 300;
+}
+
+.hero-emojis {
+  font-size: 26px;
+  margin-bottom: 28px;
+  letter-spacing: 6px;
+}
+
+.start-btn {
+  display: inline-block;
+  background: var(--pink2);
+  color: #fff;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 36px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  box-shadow: 0 4px 20px rgba(232, 132, 154, 0.35);
+  margin-bottom: 14px;
+}
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(232, 132, 154, 0.45);
+  background: #de7691;
+}
+
+.hero-note { font-size: 11px; color: var(--muted); }
+
+#quiz { display: none; padding-top: 40px; }
+
+.prog-wrap { margin-bottom: 36px; }
+.prog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.prog-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+.prog-pct { font-size: 11px; color: var(--pink2); font-weight: 500; }
+.prog-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--pink2));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.q-block { display: none; animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.q-block.active { display: block; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.q-chip {
+  display: inline-block;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 4.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg);
+  margin-bottom: 8px;
+}
+
+.q-vibe {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 300;
+  margin-bottom: 26px;
+  font-style: italic;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+
+.option {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.option:hover {
+  border-color: var(--pink2);
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.option.selected {
+  border-color: var(--pink2);
+  background: #fdf0f3;
+  transform: translateX(4px);
+}
+.option.selected::after {
+  content: '✓';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pink2);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.opt-emoji { font-size: 22px; min-width: 32px; text-align: center; }
+.opt-main { font-size: 14px; color: var(--fg); font-weight: 400; line-height: 1.4; }
+.opt-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.next-btn {
+  display: none;
+  margin-top: 24px;
+  width: 100%;
+  background: var(--fg);
+  color: #fff;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.next-btn.show { display: block; }
+.next-btn:hover { background: #333; transform: translateY(-1px); }
+
+#trap-reveal {
+  display: none;
+  text-align: center;
+  padding: 60px 20px;
+  animation: popIn 0.5s ease;
+}
+.trap-emoji { font-size: 60px; margin-bottom: 20px; }
+.trap-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 6vw, 42px);
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.trap-sub { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 420px; margin: 0 auto 30px; }
+.trap-reveal-btn {
+  display: inline-block;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 32px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.trap-reveal-btn:hover { background: #333; transform: translateY(-2px); }
+
+#results { display: none; padding-top: 30px; }
+
+.results-top { text-align: center; padding: 30px 0 36px; }
+
+.result-tag {
+  display: inline-block;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.result-emoji { font-size: 48px; margin-bottom: 10px; }
+
+.result-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 7vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: var(--fg);
+  white-space: pre-line;
+}
+
+.result-roast {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 32px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.race-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 22px;
+  margin-bottom: 12px;
+  position: relative;
+  animation: popIn 0.4s ease both;
+  overflow: hidden;
+}
+.race-card::before {
+  content: attr(data-n);
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+}
+.race-card:nth-child(1) { animation-delay: 0.05s; }
+.race-card:nth-child(2) { animation-delay: 0.1s; }
+.race-card:nth-child(3) { animation-delay: 0.15s; }
+.race-card:nth-child(4) { animation-delay: 0.2s; }
+.race-card:nth-child(5) { animation-delay: 0.25s; }
+
+.race-pill {
+  display: inline-block;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.race-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 4px;
+  line-height: 1.2;
+  padding-right: 40px;
+}
+
+.race-stats {
+  font-size: 11px;
+  color: var(--pink2);
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.race-why {
+  font-size: 13px;
+  color: #6b6560;
+  line-height: 1.65;
+  border-left: 3px solid var(--pink);
+  padding-left: 12px;
+}
+.race-why strong { color: var(--fg); font-weight: 500; }
+
+.retake-btn {
+  display: block;
+  width: 100%;
+  margin-top: 32px;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 13px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.retake-btn:hover { border-color: var(--fg); color: var(--fg); }
+
+.more-btn {
+  display: block;
+  width: 100%;
+  background: var(--fg);
+  color: #fff;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(26,26,26,0.15);
+}
+.more-btn:hover { background: #333; transform: translateY(-2px); }
+.more-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.bonus-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 22px;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  animation: popIn 0.4s ease both;
+  border-left: 4px solid var(--pink2);
+}
+.bonus-card:nth-child(1) { animation-delay: 0.05s; }
+.bonus-card:nth-child(2) { animation-delay: 0.12s; }
+.bonus-card:nth-child(3) { animation-delay: 0.19s; }
+
+.bonus-pill {
+  display: inline-block;
+  background: #fdf0f3;
+  color: var(--pink2);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.bonus-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.bonus-stats {
+  font-size: 11px;
+  color: var(--pink2);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.bonus-why {
+  font-size: 13px;
+  color: #6b6560;
+  line-height: 1.65;
+  border-left: 3px solid var(--pink);
+  padding-left: 12px;
+}
+.bonus-why strong { color: var(--fg); font-weight: 500; }
+
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.loading-dots span {
+  width: 6px; height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.uh-oh-bar {
+  display: none;
+  background: #1a1a1a;
+  color: #fff;
+  text-align: center;
+  font-size: 11px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+  animation: popIn 0.4s ease;
+}
+.uh-oh-bar.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div id="hero">
+    <div style="padding: 48px 0 40px; text-align: center;">
+      <div class="hero-badge">✨ Quiz lifestyle</div>
+      <h1 class="hero-title">À quoi ressemble ton<br>week-end <em>idéal</em>&nbsp;?</h1>
+      <p class="hero-sub">Réponds à quelques petites questions sur toi et on te suggère l'aventure parfaite. C'est trop mignon on te jure 🌸</p>
+      <div class="hero-emojis">☀️ 🌸 🧁 🫶 ✨</div>
+      <button class="start-btn" onclick="startQuiz()">C'est parti ! →</button>
+      <br>
+      <span class="hero-note">2 minutes · 100% fun · pas de mauvaises réponses chérie 💕</span>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz">
+    <div class="prog-wrap">
+      <div class="prog-top">
+        <span class="prog-label" id="progLabel">Question 1 sur 10</span>
+        <span class="prog-pct" id="progPct">10%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:10%"></div></div>
+    </div>
+
+    <div class="uh-oh-bar" id="uhoh">⚠️ tes réponses sont… intéressantes. on prend note.</div>
+
+    <!-- Q1 -->
+    <div class="q-block active" id="q1">
+      <div class="q-chip">Question 01</div>
+      <div class="q-text">C'est samedi matin. Quelle est l'ambiance ?</div>
+      <div class="q-vibe">Pas de mauvaises réponses, sois toi-même ! 🌞</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,1,'A')">
+          <span class="opt-emoji">☕</span>
+          <div><div class="opt-main">Café au lit, téléphone en main, nulle part où aller</div><div class="opt-hint">Ère du confort absolu</div></div>
+        </div>
+        <div class="option" onclick="pick(this,1,'B')">
+          <span class="opt-emoji">🧘</span>
+          <div><div class="opt-main">Yoga du matin, jus vert, journal de gratitude</div><div class="opt-hint">Main character energy</div></div>
+        </div>
+        <div class="option" onclick="pick(this,1,'C')">
+          <span class="opt-emoji">🏃</span>
+          <div><div class="opt-main">Déjà parti(e) courir avant que quiconque soit réveillé</div><div class="opt-hint">Le réveil 5h frappe différemment</div></div>
+        </div>
+        <div class="option" onclick="pick(this,1,'D')">
+          <span class="opt-emoji">🌧️</span>
+          <div><div class="opt-main">Il pleut. Bien. Je préfère comme ça.</div><div class="opt-hint">On te voit</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n1" onclick="go(1)">Suivant 💕</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-block" id="q2">
+      <div class="q-chip">Question 02</div>
+      <div class="q-text">Choisis ton déjeuner idéal 🥗</div>
+      <div class="q-vibe">Donnée super importante pour tes résultats !</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,2,'A')">
+          <span class="opt-emoji">🥑</span>
+          <div><div class="opt-main">Tartine avocat avec micro-pousses et latte au lait d'avoine</div><div class="opt-hint">Esthétiquement nécessaire</div></div>
+        </div>
+        <div class="option" onclick="pick(this,2,'B')">
+          <span class="opt-emoji">🍜</span>
+          <div><div class="opt-main">Ce qui a le plus de calories. J'ai brûlé beaucoup ce matin.</div><div class="opt-hint">Se ravitailler, pas manger</div></div>
+        </div>
+        <div class="option" onclick="pick(this,2,'C')">
+          <span class="opt-emoji">🧃</span>
+          <div><div class="opt-main">Un gel énergétique et des électrolytes, idéalement en continuant à avancer</div><div class="opt-hint">Le déjeuner est un concept</div></div>
+        </div>
+        <div class="option" onclick="pick(this,2,'D')">
+          <span class="opt-emoji">🍫</span>
+          <div><div class="opt-main">Ragoût lyophilisé réhydraté dans une tasse en titane</div><div class="opt-hint">Gastronomique, dans le contexte</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n2" onclick="go(2)">Suivant 💕</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block" id="q3">
+      <div class="q-chip">Question 03</div>
+      <div class="q-text">Ta routine beauté, c'est quoi ? ✨</div>
+      <div class="q-vibe">Le self-care c'est important ma belle !</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,3,'A')">
+          <span class="opt-emoji">🧴</span>
+          <div><div class="opt-main">12 étapes. Rétinol. SPF 50. Pas négociable.</div><div class="opt-hint">Objectif peau de verre</div></div>
+        </div>
+        <div class="option" onclick="pick(this,3,'B')">
+          <span class="opt-emoji">💧</span>
+          <div><div class="opt-main">Crème hydratante quand j'y pense. Solaire l'été.</div><div class="opt-hint">Chill girl era</div></div>
+        </div>
+        <div class="option" onclick="pick(this,3,'C')">
+          <span class="opt-emoji">🧂</span>
+          <div><div class="opt-main">Ma peau a été marinée dans l'eau salée et le soleil si longtemps qu'elle est pratiquement conservée</div><div class="opt-hint">Préservée, pas hydratée</div></div>
+        </div>
+        <div class="option" onclick="pick(this,3,'D')">
+          <span class="opt-emoji">🩹</span>
+          <div><div class="opt-main">Antiseptique et vaseline. Fonctionnel uniquement.</div><div class="opt-hint">Appliqué principalement sur des plaies</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n3" onclick="go(3)">Suivant 💕</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-block" id="q4">
+      <div class="q-chip">Question 04</div>
+      <div class="q-text">Tu vois une belle montagne au loin 🏔️</div>
+      <div class="q-vibe">Quel est ton premier réflexe ?</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,4,'A')">
+          <span class="opt-emoji">📸</span>
+          <div><div class="opt-main">Photo pour le feed. Lumière dorée. La légende mérite réflexion.</div><div class="opt-hint">Le contenu d'abord</div></div>
+        </div>
+        <div class="option" onclick="pick(this,4,'B')">
+          <span class="opt-emoji">😌</span>
+          <div><div class="opt-main">Wow, la nature c'est beau. Moment de paix.</div><div class="opt-hint">Ancré(e) et présent(e)</div></div>
+        </div>
+        <div class="option" onclick="pick(this,4,'C')">
+          <span class="opt-emoji">🔍</span>
+          <div><div class="opt-main">Je commence immédiatement à calculer si je peux atteindre le sommet et rentrer pour le dîner</div><div class="opt-hint">Chaque colline est un problème à résoudre</div></div>
+        </div>
+        <div class="option" onclick="pick(this,4,'D')">
+          <span class="opt-emoji">🌑</span>
+          <div><div class="opt-main">Je veux être seul(e) au sommet de cette montagne dans le noir</div><div class="opt-hint">Pas d'autres questions</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n4" onclick="go(4)">Suivant 💕</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-block" id="q5">
+      <div class="q-chip">Question 05</div>
+      <div class="q-text">Choisis une bougie pour ta chambre 🕯️</div>
+      <div class="q-vibe">Celle-là compte vraiment pour l'algorithme !</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,5,'A')">
+          <span class="opt-emoji">🌹</span>
+          <div><div class="opt-main">Rose et bois de santal. Chaud. Luxueux. Romantique.</div><div class="opt-hint">Tu le mérites</div></div>
+        </div>
+        <div class="option" onclick="pick(this,5,'B')">
+          <span class="opt-emoji">🌲</span>
+          <div><div class="opt-main">Forêt de pins après la pluie. Frais. Vivant.</div><div class="opt-hint">Fantasme nature</div></div>
+        </div>
+        <div class="option" onclick="pick(this,5,'C')">
+          <span class="opt-emoji">🧊</span>
+          <div><div class="opt-main">Rien. Je n'allume pas de bougies. Je dors 90 minutes puis je repars.</div><div class="opt-hint">Oh non</div></div>
+        </div>
+        <div class="option" onclick="pick(this,5,'D')">
+          <span class="opt-emoji">🪵</span>
+          <div><div class="opt-main">Bois brûlé et air glacé. Comme un feu de bivouac à −30°C.</div><div class="opt-hint">Souvenir très précis</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n5" onclick="go(5)">Suivant 💕</button>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-block" id="q6">
+      <div class="q-chip">Question 06</div>
+      <div class="q-text">Comment tu vis les ampoules aux pieds ? 🩹</div>
+      <div class="q-vibe">Juste curieux(se) ! C'est pour le vibe check.</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,6,'A')">
+          <span class="opt-emoji">😱</span>
+          <div><div class="opt-main">Horrible. J'en ai une avec des chaussures neuves et j'annule mes plans.</div><div class="opt-hint">Totalement valide</div></div>
+        </div>
+        <div class="option" onclick="pick(this,6,'B')">
+          <span class="opt-emoji">🤷</span>
+          <div><div class="opt-main">Embêtant mais gérable. Un Compeed et on continue.</div><div class="opt-hint">Pragmatique</div></div>
+        </div>
+        <div class="option" onclick="pick(this,6,'C')">
+          <span class="opt-emoji">😤</span>
+          <div><div class="opt-main">Un sujet de conversation. « Le truc c'est qu'au kilomètre 130, mes pieds n'étaient plus qu'une grosse ampoule— »</div><div class="opt-hint">Tu as raconté ça plusieurs fois</div></div>
+        </div>
+        <div class="option" onclick="pick(this,6,'D')">
+          <span class="opt-emoji">🤩</span>
+          <div><div class="opt-main">Un badge d'honneur. On les gagne. J'ai des photos.</div><div class="opt-hint">On s'inquiète pour toi</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n6" onclick="go(6)">Suivant 💕</button>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-block" id="q7">
+      <div class="q-chip">Question 07</div>
+      <div class="q-text">C'est quoi ton langage de l'amour ? 💕</div>
+      <div class="q-vibe">Question super personnelle, super mignonne !</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,7,'A')">
+          <span class="opt-emoji">🎁</span>
+          <div><div class="opt-main">Les cadeaux. Réfléchis, significatifs, bien emballés.</div><div class="opt-hint">Tu sais ce que tu veux</div></div>
+        </div>
+        <div class="option" onclick="pick(this,7,'B')">
+          <span class="opt-emoji">🤝</span>
+          <div><div class="opt-main">Les actes. Fais des choses sans qu'on te le demande.</div><div class="opt-hint">L'amour efficace</div></div>
+        </div>
+        <div class="option" onclick="pick(this,7,'C')">
+          <span class="opt-emoji">🏕️</span>
+          <div><div class="opt-main">Souffrir ensemble dans la nature sauvage. Le trauma partagé, c'est de l'intimité.</div><div class="opt-hint">Énergie couple d'aventure racing</div></div>
+        </div>
+        <div class="option" onclick="pick(this,7,'D')">
+          <span class="opt-emoji">🔇</span>
+          <div><div class="opt-main">50 jours seul(e) en mer avec juste un téléphone satellite. L'absence aiguise les sentiments.</div><div class="opt-hint">L'aviron océanique comme langage amoureux</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n7" onclick="go(7)">Suivant 💕</button>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-block" id="q8">
+      <div class="q-chip">Question 08</div>
+      <div class="q-text">Tu te réveilles à 3h du matin. Tu es en train de :</div>
+      <div class="q-vibe">La personnalité nocturne en dit long sur toi ! 🌙</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,8,'A')">
+          <span class="opt-emoji">😴</span>
+          <div><div class="opt-main">Dormir. Comme une personne normale.</div><div class="opt-hint">Révolutionnaire</div></div>
+        </div>
+        <div class="option" onclick="pick(this,8,'B')">
+          <span class="opt-emoji">📱</span>
+          <div><div class="opt-main">Scroller jusqu'à ressentir quelque chose</div><div class="opt-hint">On se retrouve là</div></div>
+        </div>
+        <div class="option" onclick="pick(this,8,'C')">
+          <span class="opt-emoji">🌑</span>
+          <div><div class="opt-main">Déjà dehors. Déjà en train de courir. L'obscurité est le but.</div><div class="opt-hint">D'accord</div></div>
+        </div>
+        <div class="option" onclick="pick(this,8,'D')">
+          <span class="opt-emoji">🥾</span>
+          <div><div class="opt-main">Heure 47 d'une course. En train de parler à un caillou que j'ai nommé Gérald. Gérald me comprend.</div><div class="opt-hint">C'est arrivé</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n8" onclick="go(8)">Suivant 💕</button>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-block" id="q9">
+      <div class="q-chip">Question 09</div>
+      <div class="q-text">Ta destination de vacances idéale ? 🌍</div>
+      <div class="q-vibe">Vois grand ma belle !</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,9,'A')">
+          <span class="opt-emoji">🏖️</span>
+          <div><div class="opt-main">Une plage. Chaud. Cocktails. Vraie détente.</div><div class="opt-hint">Tu l'as mérité</div></div>
+        </div>
+        <div class="option" onclick="pick(this,9,'B')">
+          <span class="opt-emoji">🗺️</span>
+          <div><div class="opt-main">Quelque part avec un bon réseau de sentiers et une couverture réseau douteuse</div><div class="opt-hint">L'aventure t'attend</div></div>
+        </div>
+        <div class="option" onclick="pick(this,9,'C')">
+          <span class="opt-emoji">🐧</span>
+          <div><div class="opt-main">L'Antarctique. Je veux courir 250km sur le seul continent où je n'ai pas encore souffert.</div><div class="opt-hint">Arc de complétionniste</div></div>
+        </div>
+        <div class="option" onclick="pick(this,9,'D')">
+          <span class="opt-emoji">🌨️</span>
+          <div><div class="opt-main">L'Alaska. Février. −46°C. Autonome. Loups facultatifs mais appréciés.</div><div class="opt-hint">Ta notion du fun a évolué</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n9" onclick="go(9)">Suivant 💕</button>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-block" id="q10">
+      <div class="q-chip">Question 10 — La dernière ! 🎉</div>
+      <div class="q-text">Et pour finir : c'est quoi ta plus grande peur ?</div>
+      <div class="q-vibe">Sois honnête ! On ne juge pas 🫶</div>
+      <div class="options">
+        <div class="option" onclick="pick(this,10,'A')">
+          <span class="opt-emoji">😬</span>
+          <div><div class="opt-main">Être ordinaire. Vivre une vie petite et prévisible.</div><div class="opt-hint">Valide. Terrifiant. Familier.</div></div>
+        </div>
+        <div class="option" onclick="pick(this,10,'B')">
+          <span class="opt-emoji">🪱</span>
+          <div><div class="opt-main">Les vers de terre. Juste — les vers de terre.</div><div class="opt-hint">Compréhensible</div></div>
+        </div>
+        <div class="option" onclick="pick(this,10,'C')">
+          <span class="opt-emoji">🏁</span>
+          <div><div class="opt-main">L'abandon. Devoir expliquer aux gens pourquoi je n'ai pas fini.</div><div class="opt-hint">La honte est le carburant</div></div>
+        </div>
+        <div class="option" onclick="pick(this,10,'D')">
+          <span class="opt-emoji">😌</span>
+          <div><div class="opt-main">Rien. J'ai fixé le vide pendant 60+ heures sans dormir et le vide et moi avons un accord.</div><div class="opt-hint">Il faut qu'on parle</div></div>
+        </div>
+      </div>
+      <button class="next-btn" id="n10" onclick="showTrap()">Voir mes résultats ! 🎉</button>
+    </div>
+
+  </div>
+
+  <!-- ÉCRAN DE TRANSITION — LE PIÈGE -->
+  <div id="trap-reveal">
+    <div class="trap-emoji">😇</div>
+    <div class="trap-title">Super, excellentes réponses !<br>Tu sembles vraiment <em style="font-family:'Playfair Display',serif;font-style:italic;">équilibré(e).</em></div>
+    <p class="trap-sub">En nous basant sur tes préférences de bougie et ton rapport aux avocats, on a préparé des recommandations d'aventure personnalisées juste pour toi.</p>
+    <button class="trap-reveal-btn" onclick="showResults()">Montre-moi ! ✨</button>
+  </div>
+
+  <!-- RÉSULTATS -->
+  <div id="results">
+    <div class="results-top">
+      <div class="result-tag">Ton « week-end idéal » ✨</div>
+      <div class="result-emoji" id="resEmoji"></div>
+      <div class="result-title" id="resTitle"></div>
+      <div class="result-roast" id="resRoast"></div>
+    </div>
+    <div class="section-label">Tes 5 aventures recommandées 🌸</div>
+    <div id="raceCards"></div>
+
+    <!-- MORE RACES BUTTON + BONUS SECTION -->
+    <div id="moreSection" style="margin-top: 20px;">
+      <button class="more-btn" id="moreBtn" onclick="loadMoreRaces()">
+        <span id="moreBtnText">😈 Encore plus d'idées de courses</span>
+      </button>
+      <div id="bonusCards" style="margin-top: 16px;"></div>
+    </div>
+
+    <button class="retake-btn" onclick="retake()">↺ Refaire le quiz</button>
+  </div>
+
+</div>
+
+<script>
+const answers = {};
+
+const ARCHETYPES = {
+  SOFT: {
+    emoji: "🧁",
+    title: "Une petite rando\net un brunch après",
+    roast: "Ah non, pardon. D'après tes réponses, tu vas ramer seul(e) à travers l'Atlantique pendant 60 jours dans un petit bateau en mangeant des repas lyophilisés et en perdant 10kg. Le brunch est annulé.",
+    races: [
+      { tag: "Aviron · Atlantique", name: "World's Toughest Row — Atlantique Solo", stats: "4 800km · 50–80 jours seul(e) · 2h à ramer / 2h de sommeil · toilettes = seau",
+        why: "3 000 miles à travers l'Atlantique dans un bateau plus court que ton salon. Tu dors 90 minutes d'affilée. Tu développeras des <strong>plaies de sel qui ne guériront jamais</strong> parce que tu ne seras jamais sec(he). À la troisième semaine tu hallucines. En 2016, Daryl Farmer a ramé 1 900km sans gouvernail. Il a continué. Toi aussi." },
+      { tag: "Course · Tennessee, USA", name: "Barkley Marathons", stats: "~160km · 60h · ~20 finishants en 40 ans · pas de sentier · pas de GPS · pas de pitié",
+        why: "La course sans site web, sans balisage, sans GPS et dont le départ est annoncé par un coup de conque quand l'organisateur en a envie. Tu dois trouver des livres cachés dans les bois et ramener la page correspondant à ton dossard. <strong>Moins de 20 humains ont jamais terminé.</strong> Tu ne termineras pas. Tu reviendras." },
+      { tag: "Triathlon · Monde entier", name: "Double Deca Triathlon", stats: "76km nage + 3 600km vélo + 844km course · 26 jours en continu · lit de camp au bord du parcours",
+        why: "Vingt triathlons Ironman. Non-stop. Tu dors 2–3 heures par nuit sur un lit de camp <strong>au bord du parcours</strong> et tu remontes sur le vélo. Shanda Hill l'a fait trois fois et dit que c'est libérateur. Le brunch qu'on t'avait promis n'existe pas." },
+      { tag: "Froid · Alaska", name: "Iditarod Trail Invitational 1000", stats: "1 609km à pied · 30 jours · −46°C · loups · rivières gelées à traverser",
+        why: "1 000 miles à travers l'Alaska en février. Seul(e). Dans le noir. À des températures où la peau exposée gèle en <strong>moins de 2 minutes</strong>. Tu dois envoyer de la nourriture dans des villages reculés des mois à l'avance. Il y a des loups. Tu te réveilleras dans un trou dans la neige, fermeture du duvet gelée, loups qui hurlent, et tu te sentiras, pour la première fois depuis des années, vraiment présent(e)." },
+      { tag: "Course · Queens, New York", name: "Self-Transcendence 3100", stats: "4 989km · 52 jours · 1 pâté de maisons · 5 649 tours · même trottoir pour toujours",
+        why: "La plus longue course certifiée au monde, courue entièrement sur <strong>un demi-mile de trottoir dans le Queens</strong>. Pendant 52 jours. Même bloc. Mêmes arbres. Même bitume. 56 humains ont jamais terminé. C'est ta version des vacances à la plage." },
+    ]
+  },
+  AVENTURIER: {
+    emoji: "🏔️",
+    title: "Un week-end nature\nlégèrement intense",
+    roast: "Mignon. Sauf que l'algorithme a déterminé que « légèrement intense » pour toi signifie « événements où le taux d'abandon dépasse le PIB de plusieurs petits pays ». Voici tes résultats.",
+    races: [
+      { tag: "Course · Alpes italiennes", name: "Tor des Glaciers", stats: "450km · 32 000m de dénivelé · 118h de temps limite · event tous les 5 ans · hallucinations jour 3",
+        why: "32 000 mètres de dénivelé positif — tu grimpes la hauteur de l'Everest depuis le niveau de la mer <strong>trois fois et demie</strong> — sur 450km de terrain alpin technique. Le Tor des Géants normal (330km, 24 000m) n'était pas jugé suffisamment extrême. Voici la version corrigée." },
+      { tag: "Aventure · Patagonie", name: "Patagonian Expedition Race", stats: "500–700km · 8–12 jours · 50–70% d'abandon · rafales Williwaw à 100km/h",
+        why: "Pas de parcours fixe. Tu navigues ta propre ligne à travers la Patagonie chilienne. Kayak de mer dans les canaux de Tierra del Fuego avec des <strong>rafales Williwaw à 100km/h</strong> sans prévenir. Des équipes bloquées par la météo pendant 48h pendant que le chrono tourne. La prise de décision après 72h sans sommeil deviendra une histoire que tu raconteras à dîner pendant des années." },
+      { tag: "Vélo · USA", name: "Race Across America", stats: "4 939km · 12 jours de limite · 90min de sommeil/jour · psychose documentée à partir du jour 5",
+        why: "Les leaders dorment 90 minutes par jour. Au jour 5 tu verras des <strong>cyclistes fantômes sur des routes vides</strong>, tu auras des conversations avec des personnes invisibles et tu regarderas la route respirer. Ça s'appelle la RAAM Madness et c'est un phénomène médical documenté. Ton équipe gérera ta psychose. Le plan tiendra." },
+      { tag: "Triathlon · Norvège", name: "Norseman Xtreme Triathlon", stats: "Saut du ferry à 5h · fjord à 14°C · 5 000m de dénivelé vélo · arrivée au sommet · t-shirt noir pour les 160 premiers seulement",
+        why: "Tu sautes d'un ferry dans l'obscurité totale dans un fjord norvégien à 14°C à 5h du matin. Tu fais 180km de vélo dans les montagnes. Tu cours un marathon jusqu'au sommet du Gaustatoppen par n'importe quel temps. <strong>Seuls les 160 premiers peuvent accéder au sommet.</strong> Le t-shirt noir est l'objet le plus convoité du triathlon." },
+      { tag: "Désert · Maroc", name: "Marathon des Sables", stats: "250km · 6 jours Sahara · 50°C · porter toute sa nourriture · la tente médicale est une scène de guerre",
+        why: "L'aspect autonomie implique que tu portes tout — minimum 6,5kg — dont 6 jours de nourriture à travers le Sahara par 50°C. La tente médicale au jour 4 voit <strong>des centaines de coureurs se faire percer les ampoules</strong> au scalpel et injecter à l'iode. En 1994, Mauro Prosperi s'est perdu, a survécu 9 jours en mangeant des chauves-souris. Il est revenu terminer la course." },
+    ]
+  },
+  CHAOS: {
+    emoji: "🌪️",
+    title: "Chaos absolu\navec vue panoramique",
+    roast: "Tu ne cherches pas une aventure. Tu cherches un incident. Un événement dont tu ressortiras techniquement en vie, définitivement transformé(e), et plein(e) d'opinions. On en a trouvé 5.",
+    races: [
+      { tag: "Course · Tennessee, USA", name: "Barkley Marathons", stats: "~160km · 60h · inscription secrète · départ surprise · pas de sentier · ~20 finishants en 40 ans",
+        why: "L'inscription nécessite un processus secret, un droit d'entrée d'1,60$ et un paquet de cigarettes pour l'organisateur. Le parcours change chaque année. L'heure de départ est une surprise. Tu navigues en trouvant des livres cachés dans les bois. <strong>Aucune femme n'a jamais terminé.</strong> La course est explicitement conçue pour être impossible à finir. Tu vas adorer cet environnement." },
+      { tag: "Aviron · Atlantique", name: "World's Toughest Row — Atlantique Solo", stats: "4 800km · 50–80 jours · seau de toilette · hallucinations dès la semaine 3",
+        why: "Complètement seul(e) sur l'Atlantique pendant jusqu'à 80 jours. Le bateau se redresse tout seul (il le faut). Tu dors 90 minutes à la fois. Tu parleras à l'océan. L'océan ne te répondra pas pendant les 40 premiers jours et puis, d'une façon très précise, <strong>il le fera.</strong> Ce n'est pas une métaphore. C'est la privation de sommeil." },
+      { tag: "Vélo · Europe", name: "Transcontinental Race", stats: "~4 000km autonome · pas de route imposée · pas d'équipe · pas d'aide extérieure · dormir dans les abris bus",
+        why: "Traverser l'Europe à vélo. Naviguer ta propre ligne. Pas d'équipe d'assistance, pas de GPS imposé, zéro aide extérieure. Dormir dans des abris bus ou bivaquer dans des champs. Fondée par Mike Hall, décédé lors d'une course similaire et dont le souvenir veille désormais sur chaque cycliste qui prend une mauvaise décision à 3h du matin <strong>sur une route bulgare sous la pluie</strong>." },
+      { tag: "Course · Pérou", name: "Jungle Ultra", stats: "230km · 70+ traversées de rivières · jaguars, anacondas, fourmis balle · le sentier se referme derrière toi",
+        why: "Le sentier du Parc National de Manu est ouvert à la machette quelques jours avant la course et se referme derrière le dernier coureur. Ton traceur GPS est peu fiable sous la canopée triple. <strong>Les piqûres de fourmis balle provoquent 24 heures de douleur atroce documentée.</strong> Des anguilles électriques vivent dans les traversées de rivières. 35% des partants finissent. Tu voudras y retourner." },
+      { tag: "Aventure · Fidji", name: "Eco-Challenge (édition Bear Grylls)", stats: "669km · 30/66 équipes finies · crocodiles · pagayage de nuit · cartes papier seulement",
+        why: "Pagayage fluvial de nuit en territoire de crocodiles. Nage de récif dans le noir. Sacs de 20kg. Navigation à la carte papier uniquement. Après 72 heures sans sommeil, les décisions de ton équipe se dégraderont au point où vous serez <strong>sincèrement incertains du continent sur lequel vous vous trouvez.</strong> Amazon en a fait un documentaire. Tu le regarderas et tu t'inscris immédiatement." },
+    ]
+  },
+  PREPARE: {
+    emoji: "📋",
+    title: "Une expérience outdoor\nbien planifiée",
+    roast: "L'algorithme a examiné ton tableur. Ton tableur est impressionnant. Les événements ci-dessous vont détruire le tableur, le reconstruire de ses cendres et le rendre meilleur. Voici tes catastrophes parfaitement adaptées.",
+    races: [
+      { tag: "Vélo · USA", name: "Race Across America", stats: "4 939km · 53 000m de dénivelé · équipe d'assistance de 8 obligatoire · limite 12 jours",
+        why: "Le seul événement de cette liste qui nécessite <strong>une équipe d'assistance de 8 personnes en rotation</strong>. Il y a de la logistique pour la logistique. Planning d'équipe, systèmes de dépôts, protocoles de gestion du sommeil, gestion de la psychose à partir du jour 5. Le plan tiendra même quand tu ne pourras plus distinguer ton équipe de tes hallucinations." },
+      { tag: "Froid · Alaska", name: "Iditarod Trail Invitational 1000", stats: "1 609km · liste de matériel obligatoire · envoyer nourriture aux villages à l'avance · se qualifier d'abord via plusieurs courses",
+        why: "La liste de matériel obligatoire seule — sac de couchage −60°C, réchaud + carburant, GPS + cartes papier + boussole (les trois obligatoires), PLB d'urgence, bivy, kit de feu, 5 jours de nourriture entre ravitaillements — est déjà un projet. <strong>Tu dois envoyer des dépôts alimentaires dans des villages reculés d'Alaska des mois à l'avance.</strong> La préparation dure des années. Tu es prêt(e). Les loups ne sont pas sur la liste de préparation." },
+      { tag: "Désert · Maroc", name: "Marathon des Sables", stats: "250km · 6 jours Sahara · minimum 6,5kg de sac · eau seulement fournie",
+        why: "Faire tenir 6 jours de nourriture à 500kcal/100g dans un sac de 6,5kg minimum tout en maintenant ses performances sur 250km de Sahara à 50°C est <strong>un vrai problème d'optimisation</strong>. Ton tableur pour ça sera magnifique. Ton journal d'ampoules remportera des prix. La tente médicale sera impressionnée par tes données." },
+      { tag: "Voile · Tour du monde", name: "Vendée Globe", stats: "45 000km · ~70 jours solo · non-stop · siestes de 20 min · Océan Austral",
+        why: "Faire le tour du monde à la voile en solitaire sans escale nécessite une préparation qui fait paraître les autres événements décontractés. Les systèmes du bateau, le routage météo, <strong>le protocole de sommeil par tranches de 20 minutes pendant 70 jours</strong>, les plans de contingence pour l'Océan Austral, les procédures d'urgence pour la perte du mât à 50°S. Tu auras modélisé chaque scénario. Certains scénarios ne peuvent pas être modélisés." },
+      { tag: "Course · Royaume-Uni", name: "Montane Spine Race", stats: "431km · +13 300m · janvier · Pennine Way · tout porter · bourbiers jusqu'aux genoux",
+        why: "Jasmin Paris a couru ça — 431km de Pennine Way en janvier, totalement autonome — en <strong>83 heures et 12 minutes</strong>, en s'arrêtant aux checkpoints pour tirer son lait maternel pour son nourrisson, et a battu le record masculin du parcours. Ta préparation sera rigoureuse. Ton exécution sera excellente. Les tourbières de tourbe n'en auront rien à faire." },
+    ]
+  },
+  ROMANTIQUE: {
+    emoji: "💔",
+    title: "Fun de type 2\navec profondeur émotionnelle",
+    roast: "Tu trouves de la beauté dans la souffrance. Tu as décrit une course comme « presque spirituelle » à quelqu'un qui essayait juste de faire la conversation. Tu as mérité exactement ces cinq épreuves.",
+    races: [
+      { tag: "Course · Grèce", name: "Spartathlon", stats: "246km Athènes→Sparte · 36h de limite · 75 barrières horaires · toucher les pieds de Léonidas à l'arrivée",
+        why: "246km d'Athènes à Sparte en suivant la route de Pheidippide en 490 av. J.-C., sur des pistes de chèvres, de nuit, avec 75 barrières horaires intermédiaires qui t'éliminent impitoyablement à des points géographiques précis. <strong>Tu peux courir magnifiquement pendant 200km et être éliminé(e) de 47 secondes à un pointage.</strong> L'arrivée nécessite de toucher la statue du roi Léonidas. Tu vas pleurer." },
+      { tag: "Natation · Tour du monde", name: "Ocean's Seven", stats: "7 traversées de détroit · ~225km total · eau à 12°C · méduses à crinière de lion aux tentacules de 3m · ~25 finishants en tout",
+        why: "Le Canal du Nord entre l'Irlande et l'Écosse : 12°C, sans combinaison, et des méduses à crinière de lion dont les tentacules atteignent 3 mètres. Des nageurs ont subi <strong>plus de 3 000 piqûres lors d'une seule traversée</strong>. La charge de venin accumulée provoque des réactions systémiques. Environ 25 humains ont terminé les 7 détroits. La souffrance est précise, froide et profondément personnelle." },
+      { tag: "Triathlon · Norvège", name: "Norseman Xtreme Triathlon", stats: "Saut du ferry à 5h · fjord à 14°C · 5 000m vélo · sommet montagne · t-shirt noir pour les 160 premiers seulement",
+        why: "Sauter d'un ferry dans un fjord norvégien à 14°C à 5h du matin dans le noir. Faire 180km de vélo dans les montagnes. Courir un marathon jusqu'au sommet du Gaustatoppen par n'importe quel temps. Seuls les 160 premiers finissants peuvent accéder au sommet ; les autres terminent sur le parcours bas avec un t-shirt blanc. <strong>Tu veux le t-shirt noir tellement fort que ça fait physiquement mal.</strong> Bien." },
+      { tag: "Course · Pérou", name: "Jungle Ultra", stats: "230km · Amazonie · 70+ traversées de rivières · sentier se referme derrière le dernier · 35% de finishants",
+        why: "La jungle se referme derrière toi. Le GPS lâche souvent. La nuit, ta frontale devient un phare pour tout ce qui vit dans la canopée amazonienne. Fourmis balle. Anguilles électriques dans les traversées de rivières. 35% des partants finissent. <strong>La souffrance spécifique d'avoir les pieds mouillés pendant 5 jours consécutifs</strong> est quelque chose que tu ne peux pas comprendre avant de l'avoir vécu, et ensuite tu ne peux plus t'arrêter d'en parler." },
+      { tag: "Natation · Manche", name: "Traversée de la Manche à la nage", stats: "34km min · 14°C · pas de combinaison · interdit de toucher le bateau · 50% des tentatives échouent",
+        why: "Sans combinaison. 14°C pendant 10–16 heures. La nourriture est passée au bout d'une perche — tu ne peux ni toucher le bateau ni aucun membre de l'équipe sous peine d'annulation. Les côtes françaises paraîtront proches pendant <strong>3 heures avant que tu les atteignes vraiment</strong>. Après la nage, tu seras incapable de marcher seul(e) hors du bateau d'assistance. Ce sera le meilleur jour de ta vie." },
+    ]
+  }
+};
+
+function pick(el, qNum, letter) {
+  el.closest('.options').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[String(qNum)] = letter;
+  const btn = document.getElementById('n' + qNum);
+  if (btn) btn.classList.add('show');
+  if (qNum === 5) document.getElementById('uhoh').classList.add('show');
+}
+
+function go(cur) {
+  if (!answers[String(cur)]) return;
+  document.getElementById('q' + cur).classList.remove('active');
+  const nxt = cur + 1;
+  const nextEl = document.getElementById('q' + nxt);
+  if (nextEl) {
+    nextEl.classList.add('active');
+    const pct = Math.round((nxt / 10) * 100);
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('progLabel').textContent = 'Question ' + nxt + ' sur 10';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function startQuiz() {
+  document.getElementById('hero').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scoreAnswers() {
+  const s = { SOFT: 0, AVENTURIER: 0, CHAOS: 0, PREPARE: 0, ROMANTIQUE: 0 };
+  const map = {
+    '1A':'SOFT','1B':'SOFT','1C':'AVENTURIER','1D':'CHAOS',
+    '2A':'SOFT','2B':'AVENTURIER','2C':'ROMANTIQUE','2D':'PREPARE',
+    '3A':'SOFT','3B':'SOFT','3C':'ROMANTIQUE','3D':'PREPARE',
+    '4A':'SOFT','4B':'SOFT','4C':'PREPARE','4D':'CHAOS',
+    '5A':'SOFT','5B':'AVENTURIER','5C':'CHAOS','5D':'CHAOS',
+    '6A':'SOFT','6B':'AVENTURIER','6C':'ROMANTIQUE','6D':'CHAOS',
+    '7A':'SOFT','7B':'PREPARE','7C':'AVENTURIER','7D':'CHAOS',
+    '8A':'SOFT','8B':'SOFT','8C':'AVENTURIER','8D':'CHAOS',
+    '9A':'SOFT','9B':'AVENTURIER','9C':'ROMANTIQUE','9D':'CHAOS',
+    '10A':'ROMANTIQUE','10B':'SOFT','10C':'PREPARE','10D':'CHAOS',
+  };
+  for (const [q,a] of Object.entries(answers)) {
+    const k = q + a;
+    if (map[k]) s[map[k]] += 1;
+  }
+  return Object.entries(s).sort((a,b) => b[1]-a[1])[0][0];
+}
+
+function showTrap() {
+  if (!answers['10']) return;
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('trap-reveal').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showResults() {
+  document.getElementById('trap-reveal').style.display = 'none';
+  const key = scoreAnswers();
+  currentArchetype = key;
+  bonusRound = 0;
+  document.getElementById('bonusCards').innerHTML = '';
+  document.getElementById('moreBtn').disabled = false;
+  document.getElementById('moreBtn').innerHTML = '<span>😈 Encore plus d\'idées de courses</span>';
+  const arch = ARCHETYPES[key];
+  document.getElementById('resEmoji').textContent = arch.emoji;
+  document.getElementById('resTitle').textContent = arch.title;
+  document.getElementById('resRoast').innerHTML = arch.roast;
+  const cards = arch.races.map((r,i) => `
+    <div class="race-card" data-n="${i+1}">
+      <div class="race-pill">${r.tag}</div>
+      <div class="race-name">${r.name}</div>
+      <div class="race-stats">${r.stats}</div>
+      <div class="race-why">${r.why}</div>
+    </div>
+  `).join('');
+  document.getElementById('raceCards').innerHTML = cards;
+  document.getElementById('results').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let currentArchetype = '';
+let bonusRound = 0;
+
+const ARCHETYPE_PROMPTS = {
+  SOFT: "L'utilisateur aime le café au lit, le yoga et les avocats mais l'algorithme a révélé qu'il est fait pour l'ultra-endurance extrême.",
+  AVENTURIER: "L'utilisateur aime la nature et l'aventure mais sous-estime systématiquement la difficulté des épreuves.",
+  CHAOS: "L'utilisateur cherche activement des situations où tout peut mal tourner, dans des environnements hostiles.",
+  PREPARE: "L'utilisateur est hyper-organisé, aime les listes et les tableurs, et veut des défis logistiquement complexes.",
+  ROMANTIQUE: "L'utilisateur trouve de la beauté dans la souffrance et cherche des épreuves émotionnellement intenses."
+};
+
+async function loadMoreRaces() {
+  const btn = document.getElementById('moreBtn');
+  const bonusCards = document.getElementById('bonusCards');
+  bonusRound++;
+
+  btn.disabled = true;
+  btn.innerHTML = `<span class="loading-dots"><span></span><span></span><span></span></span>`;
+
+  const archetypeContext = ARCHETYPE_PROMPTS[currentArchetype] || '';
+  const alreadySeen = document.querySelectorAll('.race-name, .bonus-name');
+  const seenNames = Array.from(alreadySeen).map(el => el.textContent.trim()).join(', ');
+
+  const prompt = `Tu es un expert des courses d'ultra-endurance les plus brutales du monde. 
+Profil du participant : ${archetypeContext}
+Courses déjà suggérées (ne pas répéter) : ${seenNames}
+Tour ${bonusRound} — propose 3 nouvelles courses encore plus folles ou différentes.
+
+Pour chaque course, réponds UNIQUEMENT en JSON valide, sans markdown ni backticks, exactement ce format :
+[
+  {
+    "tag": "Catégorie · Lieu",
+    "name": "Nom de la course",
+    "stats": "stat1 · stat2 · stat3 · stat4",
+    "why": "Description de 2-3 phrases drôles et brutalement honnêtes sur pourquoi cette course correspond à ce profil. Utilise <strong> pour mettre en valeur les détails les plus horribles. Ton décalé, entre guide touristique et avertissement médical."
+  }
+]`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: "Tu es un expert sarcastique des courses d'ultra-endurance. Tu réponds UNIQUEMENT en JSON valide, sans aucun texte avant ou après, sans backticks, sans markdown.",
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content.map(b => b.text || '').join('');
+
+    let races;
+    try {
+      races = JSON.parse(text.trim());
+    } catch {
+      const match = text.match(/\[[\s\S]*\]/);
+      if (match) races = JSON.parse(match[0]);
+      else throw new Error('JSON invalide');
+    }
+
+    const html = races.map(r => `
+      <div class="bonus-card">
+        <div class="bonus-pill">✨ Bonus · ${r.tag}</div>
+        <div class="bonus-name">${r.name}</div>
+        <div class="bonus-stats">${r.stats}</div>
+        <div class="bonus-why">${r.why}</div>
+      </div>
+    `).join('');
+
+    bonusCards.insertAdjacentHTML('beforeend', html);
+    bonusCards.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    btn.disabled = false;
+    btn.innerHTML = `<span id="moreBtnText">😈 Encore d'autres idées (tour ${bonusRound + 1})</span>`;
+
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = `<span id="moreBtnText">😈 Encore plus d'idées de courses</span>`;
+    bonusCards.insertAdjacentHTML('beforeend', `
+      <div class="bonus-card" style="border-left-color:#e8849a;">
+        <div class="bonus-pill">Erreur</div>
+        <div class="bonus-name">L'API a abandonné la course</div>
+        <div class="bonus-stats">Taux d'abandon : 100% · Cause : réseau</div>
+        <div class="bonus-why">Même l'intelligence artificielle a ses limites. Réessaie dans un instant — contrairement à toi, elle n'a pas été entraînée pour souffrir indéfiniment.</div>
+      </div>
+    `);
+  }
+}
+function retake() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.next-btn').forEach(b => b.classList.remove('show'));
+  document.querySelectorAll('.q-block').forEach(b => b.classList.remove('active'));
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('progFill').style.width = '10%';
+  document.getElementById('progPct').textContent = '10%';
+  document.getElementById('progLabel').textContent = 'Question 1 sur 10';
+  document.getElementById('uhoh').classList.remove('show');
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('trap-reveal').style.display = 'none';
+  document.getElementById('hero').style.display = 'block';
+  document.getElementById('bonusCards').innerHTML = '';
+  bonusRound = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
